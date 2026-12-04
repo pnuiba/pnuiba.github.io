@@ -8,12 +8,6 @@ images:
   lightbox2: true
 ---
 
-{% comment %}
-  사진과 행사명은 _projects/ 에서 관리합니다. img를 대표 사진으로 표시하고 images는 확대 보기에서 넘깁니다.
-  이미지 비율은 _data/activity_photos.yml 에서 읽습니다. 새 이미지의 크기가 없으면 로드 후 계산합니다.
-  행사·연도를 나누지 않고 최신 활동부터 하나의 Masonry 갤러리에 표시합니다.
-  사진을 누르면 확대해서 같은 활동의 사진을 넘겨볼 수 있습니다.
-{% endcomment %}
 {% assign dated = site.projects | where_exp: "p", "p.category != '소모임' and p.date" | sort: "date" | reverse %}
 {% assign ongoing = site.projects | where: "category", "소모임" | sort: "importance" %}
 {% assign activities = dated | concat: ongoing %}
@@ -42,5 +36,5 @@ images:
     {% endfor %}
   {% endfor %}
 </div>
-<script src="{{ '/assets/js/ibalbum-gallery.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/ibalbum-swipe.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/ibalbum-gallery.js' | relative_url | bust_file_cache }}" defer></script>
+<script src="{{ '/assets/js/ibalbum-swipe.js' | relative_url | bust_file_cache }}" defer></script>

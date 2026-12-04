@@ -9,9 +9,3 @@ images:
   - assets/img/activities/2026-president-cookies-2.jpg
   - assets/img/activities/2026-president-cookies-3.jpg
 ---
-
-[← IBAlbum]({{ '/ibalbum/' | relative_url }})
-
-{% for photo in page.images %}
-{% include figure.liquid loading="lazy" path=photo class="img-fluid rounded z-depth-1" alt="회장님표 쿠키와 함께한 IBA 부원들" zoomable=true %}
-{% endfor %}

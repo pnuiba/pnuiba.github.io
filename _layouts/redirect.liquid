@@ -1,0 +1,19 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.redirect_title | default: 'Redirecting…' }}{% if page.redirect_title %} | {{ site.title }}{% endif %}</title>
+    <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+    <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
+    <meta name="robots" content="noindex">
+    {%- unless page.redirect_to contains '#' %}
+    <script>
+      window.location.replace({{ page.redirect_to | relative_url | jsonify }} + window.location.search + window.location.hash);
+</script>
+    {%- endunless %}
+  </head>
+  <body><a href="{{ page.redirect_to | relative_url }}">이 페이지는 이동했습니다. 여기를 눌러 주세요.</a></body>
+</html>

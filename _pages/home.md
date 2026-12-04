@@ -4,9 +4,8 @@ title: Home
 permalink: /
 subtitle: 부산대학교 지능형 경영 데이터 분석 학회
 
-social: false # 연락처는 아래 Contact Freely에서 _data/contact.yml을 사용해 표시
+social: false
 
-# 홈 NEWS! 에 보여줄 소식 개수 (_data/awards.yml 에서 date 와 id 가 있는 수상 중 최신순)
 news_limit: 5
 
 announcements:
@@ -22,7 +21,7 @@ announcements:
     </defs>
   </svg>
   <section class="home-hero" aria-label="IBA 소개">
-    <img class="home-hero-background" src="{{ '/assets/img/home/network-background.gif' | relative_url }}" alt="" aria-hidden="true" width="1080" height="608">
+    <video class="home-hero-background" src="{{ '/assets/img/home/network-background.mp4' | relative_url }}" poster="{{ '/assets/img/home/network-background-poster.jpg' | relative_url }}" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true" width="1080" height="608"></video>
     <img class="home-hero-logo" src="{{ '/assets/img/logo/logo-dark.png' | relative_url }}" alt="IBA — 부산대학교 지능형 경영 데이터 분석 학회" width="1028" height="599">
   </section>
 
@@ -70,12 +69,10 @@ announcements:
     <div class="home-section-heading"><div><p class="home-eyebrow">LATEST UPDATES</p><h2 class="home-news-title">NEWS!</h2></div></div>
     {% assign award_news = "" | split: "," %}
     {% for term in site.data.awards %}
-      {% comment %} 날짜(date)와 id 가 있는 수상만, 날짜 최신순으로 news_limit 개 {% endcomment %}
       {% assign announced_awards = term.items | where_exp: "a", "a.date and a.id" %}
       {% assign award_news = award_news | concat: announced_awards %}
     {% endfor %}
     {% assign award_news = award_news | sort: "date" | reverse %}
-    {% comment %} 같은 날 같은 대회의 수상은 한 줄로 묶고 등급을 "대상, 최우수상" 처럼 높은 순으로 표시 {% endcomment %}
     {% assign news_groups = award_news | group_by_exp: "a", "a.date | date: '%Y-%m-%d' | append: a.title" %}
     {% assign grade_order = "대상,1등,최우수상,2등,2등상,우수상,3등,장려상" | split: "," %}
     <ul class="home-award-news">
@@ -111,35 +108,18 @@ announcements:
       <a href="mailto:{{ c.email }}">{{ c.email }} ↗</a>
       <a href="https://www.instagram.com/{{ c.instagram }}/">Instagram / @{{ c.instagram }} ↗</a>
       <a href="https://github.com/{{ c.github }}">GitHub / {{ c.github }} ↗</a>
-      {% for officer in c.officers %}{% if officer.contact != blank %}
-        {% if officer.contact contains '@' %}{% assign contact_prefix = 'mailto:' %}{% else %}{% assign contact_prefix = 'tel:' %}{% endif %}
-        <p class="contact-officer"><span class="contact-officer-label">{{ officer.role | escape }}{% if officer.name %} ({{ officer.name | escape }}, {{ officer.generation }}기){% endif %}:</span><a href="{{ officer.contact | remove: ' ' | prepend: contact_prefix | escape }}">{{ officer.contact | escape }}</a></p>
-      {% endif %}{% endfor %}
+      {% include contact_officers.liquid %}
     </div>
   </section>
 </div>
 
 <script>
 (() => {
-  function removeHomeGap() {
-    const main = document.querySelector('.container[role="main"]');
-    const navbar = document.getElementById('navbar');
-    if (!main || !navbar) return;
-    main.classList.remove('mt-5');
-    main.style.setProperty('margin-top', '0', 'important');
-    document.body.style.setProperty('padding-top', '0', 'important');
-    const header = navbar.parentElement;
-    header.style.position = 'sticky';
-    header.style.top = '0';
-    header.style.zIndex = '1030';
-    navbar.classList.remove('fixed-top');
-  }
-  removeHomeGap();
-  window.addEventListener('load', removeHomeGap, { once: true });
+  document.querySelector('.container[role="main"]')?.classList.remove('mt-5');
   function initHomeMotion() {
     const home = document.querySelector('.iba-home');
     if (!home || home.classList.contains('home-motion') || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const targets = home.querySelectorAll('.home-hero-logo, .home-about > *, .home-goal > *, .home-roadmap > .home-eyebrow, .home-roadmap > h2, .home-roadmap > .home-section-description, .home-roadmap-list > li, .home-updates > *, .home-curriculum > *, .home-contact > *');
+    const targets = home.querySelectorAll('.home-hero-logo, .home-about > *, .home-goal > *, .home-roadmap > .home-eyebrow, .home-roadmap > h2, .home-roadmap-list > li, .home-updates > *, .home-curriculum > *, .home-contact > *');
     targets.forEach((target, index) => {
       target.classList.add('home-reveal');
       target.style.setProperty('--reveal-delay', `${index % 3 * 100}ms`);

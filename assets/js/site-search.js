@@ -1,7 +1,6 @@
 ---
 layout: null
 ---
-/* Use current club data and current page anchors in the shared search dialog. */
 (function () {
   const entries = [];
   function link(id, title, description, section, url) {

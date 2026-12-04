@@ -1,4 +1,3 @@
-/* Touch navigation for the album's existing lightbox controls. */
 (function () {
   'use strict';
   let gesture = null;

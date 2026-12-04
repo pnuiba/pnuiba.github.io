@@ -1,0 +1,10 @@
+{%- assign record = include.award -%}
+{%- if record.teams -%}
+  {%- assign record_grades = record.teams | map: 'grade' | join: ' · ' -%}
+  {%- assign record_people = record.teams | map: 'members' | join: ' · ' -%}
+{%- else -%}
+  {%- assign record_grades = record.grade | join: ' · ' -%}
+  {%- assign record_people = record.members | join: ' · ' -%}
+{%- endif -%}
+{%- if record.date -%}{%- assign record_date = record.date | date: '%Y.%m.%d' -%}{%- else -%}{%- assign record_date = record.date_label -%}{%- endif -%}
+data-title="{{ record.title | escape }}" data-members="{{ record_people | escape }}" data-grade="{{ record_grades | escape }}" data-date="{{ record_date | escape }}" data-year="{{ include.term }}"{% if include.image %} data-image="{{ include.image | relative_url | escape }}"{% endif %}

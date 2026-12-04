@@ -1,0 +1,7 @@
+{%- case include.grade -%}
+  {%- when '대상', '1등' -%}{%- assign tier = ' award-grade--top' -%}
+  {%- when '최우수상', '2등', '2등상' -%}{%- assign tier = ' award-grade--high' -%}
+  {%- when '우수상', '3등' -%}{%- assign tier = ' award-grade--mid' -%}
+  {%- else -%}{%- assign tier = '' -%}
+{%- endcase -%}
+<span class="award-grade{{ tier }}">{{ include.grade }}</span>

@@ -1,41 +1,23 @@
-/* 색상은 아래 토큰에서 변경합니다. 다크 모드는 html[data-theme="dark"]를 사용합니다. */
-
-/* -----------------------------------------------------------------------------
- * 1. 토큰
- * -------------------------------------------------------------------------- */
-
 :root {
   --radius: 0.5rem;
-  --news-heading: #1f78d1; /* 홈 NEWS! 제목 (파란색) */
+  --news-heading: #1f78d1;
 
-  --background: #f4f3f2; /* 따뜻한 회색 배경 */
+  --background: #f4f3f2;
   --foreground: #202123;
   --card: #ffffff;
   --card-foreground: #202123;
   --popover: #ffffff;
-  --popover-foreground: #202123;
-  --primary: #5dadec; /* 하늘색 포인트 */
+  --primary: #5dadec;
   --primary-foreground: #ffffff;
-  --secondary: #e9e7e5;
-  --secondary-foreground: #202123;
   --muted: #ebe9e7;
   --muted-foreground: #6c757d;
   --accent: #e9e7e5;
   --accent-foreground: #202123;
-  --destructive: #c00;
   --border: #e9ecef;
-  --input: #dee2e6;
   --ring: rgb(93 173 236 / 50%);
 
-  --footer: #1c1c1d; /* 하단 바: 라이트 모드에서 어두운 띠 */
+  --footer: #1c1c1d;
   --footer-foreground: #e8e8e8;
-
-  /* 차트 색 (ECharts JSON에는 같은 색을 hex로 적어 둠: #1d3cf5 #00bc7d #fe9a00 #ad46ff #ff2056) */
-  --chart-1: oklch(0.489 0.27 266.13);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
 
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-sm: 0 4px 12px rgb(0 0 0 / 0.05);
@@ -49,28 +31,18 @@ html[data-theme="dark"] {
   --card: #212529;
   --card-foreground: #e8e8e8;
   --popover: #212529;
-  --popover-foreground: #e8e8e8;
   --primary: #5dadec;
   --primary-foreground: #1c1c1d;
-  --secondary: #2b2f33;
-  --secondary-foreground: #e8e8e8;
   --muted: #2b2f33;
   --muted-foreground: #adb5bd;
   --accent: #2b2f33;
   --accent-foreground: #e8e8e8;
-  --destructive: #ff6b6b;
   --border: rgb(255 255 255 / 10%);
-  --input: rgb(255 255 255 / 15%);
   --ring: rgb(93 173 236 / 50%);
 
-  --footer: #e8e8e8; /* 다크 모드에서는 하단 바를 밝게 반전 */
+  --footer: #e8e8e8;
   --footer-foreground: #1c1c1d;
 }
-
-/* -----------------------------------------------------------------------------
- * 2. 테마 변수 매핑
- *    (al-folio도 html[data-theme="dark"] 에서 값을 다시 정의하므로 두 선택자 모두 필요)
- * -------------------------------------------------------------------------- */
 
 :root,
 html[data-theme="dark"] {
@@ -90,11 +62,6 @@ html[data-theme="dark"] {
   --global-back-to-top-text-color: var(--primary-foreground);
 }
 
-/* -----------------------------------------------------------------------------
- * 3. 기본 타이포그래피
- * -------------------------------------------------------------------------- */
-
-/* 에이투지체는 영문·숫자에, Pretendard는 한글에 적용합니다. */
 @font-face {
   font-family: "A2z";
   src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-3Light.woff2") format("woff2");
@@ -117,7 +84,6 @@ html[data-theme="dark"] {
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215;
 }
 
-/* 기본 글자 크기 15px (rem 단위 전체가 함께 작아짐) */
 html {
   font-size: 15px;
 }
@@ -171,7 +137,6 @@ a:hover {
   text-underline-offset: 4px;
 }
 
-/* 굵은 글씨는 포인트 색으로 */
 strong,
 b {
   font-weight: 700;
@@ -191,28 +156,6 @@ article code {
   outline-offset: 2px;
 }
 
-/* 홈 프로필 옆 정보: 기본 monospace → 본문 글꼴 */
-.profile .more-info {
-  font-family: inherit;
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-}
-
-/* 이미지 테두리와 그림자 */
-.z-depth-1 {
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-}
-
-.rounded {
-  border-radius: var(--radius) !important;
-}
-
-/* -----------------------------------------------------------------------------
- * 4. 컴포넌트
- * -------------------------------------------------------------------------- */
-
-/* --- 왼쪽 위 브랜드: 진한 "IBA" + 작은 부제 --- */
 .iba-brand {
   display: flex;
   align-items: center;
@@ -241,7 +184,6 @@ article code {
   letter-spacing: 0.01em;
 }
 
-/* --- Navbar: 페이지 배경색 + 얇은 하단선, 활성 메뉴는 포인트 색 --- */
 .navbar {
   opacity: 0.95;
   background-color: var(--background);
@@ -264,7 +206,6 @@ article code {
   font-weight: 300;
 }
 
-/* Keep the single theme control visible beside the mobile menu. */
 .navbar .iba-brand { order: 0; margin-right: auto; }
 .navbar .iba-theme-toggle { order: 3; flex: none; margin-left: 0.5rem; }
 .navbar .navbar-toggler-main { order: 2; }
@@ -274,112 +215,10 @@ article code {
 @media (max-width: 575.98px) {
   .navbar .iba-theme-toggle { order: 1; margin-left: 0; }
   .navbar .navbar-toggler-main { margin-left: 0.25rem; }
-  .navbar .navbar-collapse-main { order: 3; }
-  .navbar .navbar-collapse-main { text-align: left; }
+  .navbar .navbar-collapse-main { order: 3; text-align: left; }
   .navbar .navbar-menu-list { margin-left: 0; align-items: flex-start; width: 100%; }
 }
 
-/* --- Dropdown Menu --- */
-.navbar .dropdown-menu {
-  background-color: var(--popover);
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) - 2px);
-  box-shadow: var(--shadow-md);
-  padding: 0.25rem;
-  min-width: 11rem;
-}
-
-.navbar .dropdown-menu .dropdown-item,
-.navbar .dropdown-menu a:not(.active) {
-  color: var(--popover-foreground);
-}
-
-.navbar .dropdown-menu .dropdown-item {
-  border-radius: calc(var(--radius) - 4px);
-  padding: 0.4rem 0.6rem;
-  font-size: 0.875rem;
-}
-
-.navbar .dropdown-menu .dropdown-item:hover,
-.navbar .dropdown-menu .dropdown-item.active,
-.navbar .dropdown-menu .dropdown-item:active {
-  background: var(--accent);
-  color: var(--accent-foreground) !important;
-}
-
-.navbar .dropdown-menu .dropdown-item.active {
-  font-weight: 600;
-}
-
-/* --- Card --- */
-.card {
-  background-color: var(--card);
-  color: var(--card-foreground);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-.card figure {
-  margin: 0;
-}
-
-/* 카드 사진은 4:3으로 잘라서 카드 높이를 맞춤 (원본 사진은 상세 페이지에서 전체가 보임) */
-.card .card-img-top {
-  border-radius: 0;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.card .card-body {
-  padding: 1rem 1.25rem 1.25rem;
-}
-
-article .card h2.card-title {
-  margin: 0 0 0.35rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.card .card-text {
-  margin-bottom: 0;
-}
-
-.card .card-text {
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-}
-
-.projects a:hover {
-  text-decoration: none;
-}
-
-.hoverable {
-  transition: all 0.3s ease;
-}
-
-.hoverable:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-}
-
-/* 교류 활동 카테고리 제목 */
-article .projects h2.category {
-  color: var(--foreground);
-  font-size: 1.25rem;
-  font-weight: 600;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.5rem;
-}
-
-article .projects a:has(h2.category):hover {
-  text-decoration: none;
-}
-
-/* --- Button --- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -406,54 +245,6 @@ article .projects a:has(h2.category):hover {
   text-decoration: none;
 }
 
-.btn-primary {
-  background-color: var(--primary);
-  border-color: var(--primary);
-  color: var(--primary-foreground);
-}
-
-.btn-primary:hover {
-  background-color: color-mix(in oklch, var(--primary) 90%, black);
-  color: var(--primary-foreground);
-}
-
-.btn-sm {
-  height: 2rem;
-  padding: 0 0.75rem;
-  font-size: 0.8rem;
-}
-
-/* --- Badge --- */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.6rem;
-  margin: 0 0.35rem 0.35rem 0;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.4;
-  border-radius: calc(var(--radius) - 4px);
-  border: 1px solid transparent;
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-a.badge:hover {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  text-decoration: none;
-}
-
-.badge-outline {
-  background-color: transparent;
-  border-color: var(--border);
-  color: var(--foreground);
-}
-
-/* --- Accordion: <details><summary>…</summary>…</details> --- */
 article details {
   border-bottom: 1px solid var(--border);
 }
@@ -501,49 +292,10 @@ article details > :not(summary) {
   font-size: 0.95rem;
 }
 
-/* --- Table (Markdown 표) — al-folio JS가 모든 표에 .table 을 붙이므로 홈 소식 목록(.table-borderless)만 제외 --- */
-article table:not(.table-borderless) {
-  width: 100%;
-  margin-bottom: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  font-size: 0.875rem;
-}
-
-article table:not(.table-borderless) th {
-  background-color: var(--muted);
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-align: left;
-  padding: 0.625rem 0.75rem;
-  border-top: 0;
-  border-bottom: 1px solid var(--border);
-}
-
-article table:not(.table-borderless) td {
-  font-size: 0.875rem;
-  padding: 0.75rem;
-  border-top: 0;
-  border-bottom: 1px solid var(--border);
-}
-
-article table:not(.table-borderless) tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-article table:not(.table-borderless) tbody tr:hover {
-  background-color: color-mix(in oklch, var(--muted) 50%, transparent);
-}
-
 .table {
   color: var(--foreground);
 }
 
-/* --- Footer --- */
 footer.fixed-bottom {
   background-color: var(--footer);
   font-size: 0.75rem;
@@ -562,37 +314,11 @@ footer.fixed-bottom a:hover {
   text-decoration: none;
 }
 
-/* --- 맨 위로 버튼 --- */
 #back-to-top {
   border-radius: 9999px;
   box-shadow: var(--shadow-md);
 }
 
-/* -----------------------------------------------------------------------------
- * 5. 홈 화면 (_pages/home.md) — 소개 + NEWS! 목록
- * -------------------------------------------------------------------------- */
-
-.home-intro p {
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-article h2.home-news-title {
-  margin: 3rem 0 0.75rem;
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-
-article h2.home-news-title a {
-  color: var(--primary);
-}
-
-article h2.home-news-title a:hover {
-  text-decoration: none;
-}
-
-/* 날짜 | 내용 2열 목록. 행 사이에 얇은 구분선 */
 .home-news tr + tr th,
 .home-news tr + tr td {
   border-top: 1px solid var(--border);
@@ -612,24 +338,16 @@ article h2.home-news-title a:hover {
 }
 
 @media (max-width: 575.98px) {
-  .home-news th {
-    width: 6rem;
-    font-size: 0.9rem;
-  }
+  .home-news th, .home-news td { display: block; width: 100%; }
+  .home-news th { padding-bottom: 0; font-size: 0.875rem; }
+  .home-news td { padding-top: 0.25rem; line-height: 1.75; }
+  .home-news tr + tr td { border-top: 0; }
 }
 
-/* -----------------------------------------------------------------------------
- * 6. IBAwards (_pages/ibawards.md) — 연도 탭 + 목록
- *    한 줄 = [날짜(Sep 05) — 연도는 위 탭에서 선택] [사진 칸] [등급 라벨·대회명·수상자·Summary]
- *    사진·Summary 가 없어도 칸은 유지, 항목 사이는 얇은 가로선으로 구분
- * -------------------------------------------------------------------------- */
-
-/* 이 페이지만 본문 폭을 넓게. 상단 메뉴·하단 바 폭은 그대로 */
 body:has(.awards-orbit, .awards-list) .container[role="main"] {
   max-width: 1140px;
 }
 
-/* IBAwards Collection — 16:9 covers above the independent archive search. */
 .awards-orbit { position: relative; margin: 0 0 1.5rem; }
 .awards-orbit[hidden] { display: none; }
 .award-orbit-stage { position: relative; height: 470px; isolation: isolate; }
@@ -667,7 +385,6 @@ article .awards-search-results p { margin: 0; padding: 0.7rem; font-size: 0.8rem
 .award-orbit-stage:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 .award-record { scroll-margin-top: 7rem; }
 .award-record:focus { outline: none; }
-/* Keep the selected award title marked until another record is selected. */
 .award-record.is-highlighted .award-title-text,
 .award-record.is-highlighted .awards-brief-name {
   box-decoration-break: clone;
@@ -675,11 +392,6 @@ article .awards-search-results p { margin: 0; padding: 0.7rem; font-size: 0.8rem
   background-color: color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
-@media (max-width: 575.98px) {
-  .award-orbit-stage { height: 420px; }
-}
-
-/* 연도 탭 */
 .awards-tabs {
   display: flex;
   gap: 1.25rem;
@@ -725,7 +437,6 @@ article h2.awards-term-title {
   font-variant-numeric: tabular-nums;
 }
 
-/* 목록 */
 .awards-list {
   list-style: none;
   margin: 0;
@@ -745,8 +456,8 @@ article h2.awards-term-title {
   border-top: 0;
 }
 
-/* 날짜 칸 (Sep 05) */
 .award-when {
+  align-self: start;
   padding-top: 0.15rem;
   font-variant-numeric: tabular-nums;
 }
@@ -758,17 +469,14 @@ article h2.awards-term-title {
   white-space: nowrap;
 }
 
-/* 사진 칸 */
 .award-media {
+  position: relative;
   display: block;
-  aspect-ratio: 16 / 9; /* 발표자료 표지 비율 */
+  align-self: start;
+  aspect-ratio: 16 / 9;
   border-radius: 4px;
   overflow: hidden;
   background: var(--muted);
-}
-
-.award-media {
-  position: relative;
 }
 
 .award-media a {
@@ -777,14 +485,12 @@ article h2.awards-term-title {
   height: 100%;
 }
 
-/* 16:9 칸을 꽉 채움: 발표자료 표지(16:9)는 그대로, 사진은 가운데 기준으로 살짝 잘림 (원본은 클릭하면 전체가 보임) */
 .award-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* 사진이 여러 장이면 오른쪽 아래에 남은 장수 표시 (+2) */
 .award-media-count {
   position: absolute;
   right: 0.5rem;
@@ -806,14 +512,12 @@ article h2.awards-term-title {
   font-size: 1.3rem;
 }
 
-/* 설명 칸 */
 .award-body {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-/* 제목·수상자 아래 남은 공간에서 Summary 를 세로 가운데로 */
 .award-summary-wrap {
   flex: 1;
   display: flex;
@@ -822,15 +526,6 @@ article h2.awards-term-title {
   padding: 0.5rem 0;
 }
 
-.award-when {
-  align-self: start;
-}
-
-.award-media {
-  align-self: start;
-}
-
-/* 등급별 수상자: [대상] 8기 OOO · 9기 OOO */
 .award-teams {
   list-style: none;
   margin: 0.45rem 0 0;
@@ -874,7 +569,6 @@ article h2.awards-term-title {
   background: var(--card);
 }
 
-/* 등급 색: 대상(채움) > 최우수상(진한 테두리) > 우수상(옅은 테두리) > 장려상·기타(기본 회색) */
 .award-grade--top {
   border-color: var(--primary);
   background: var(--primary);
@@ -924,7 +618,6 @@ article .award-title {
   font-weight: 600;
 }
 
-/* Summary: 배경 없이 왼쪽 세로선만 있는 인용문 형태 */
 .award-summary {
   min-height: 3.5rem;
   padding: 0.1rem 0 0.1rem 1rem;
@@ -947,8 +640,6 @@ article .award-title {
   line-height: 1.8;
 }
 
-
-/* 그 외 수상: 자료 없이 결과만 있는 수상을 연도 맨 아래에 한 줄씩 */
 .awards-brief {
   margin-top: 0.5rem;
   padding-top: 1.25rem;
@@ -1002,7 +693,6 @@ article h3.awards-brief-title {
   .awards-brief-list .award-members { grid-column: 1; }
 }
 
-/* 대회명 옆 발표자료 링크: PDF (작은 크기, 보통 굵기) */
 .award-pdf {
   margin-left: 0.3rem;
   font-size: 0.7rem;
@@ -1022,12 +712,8 @@ article h3.awards-brief-title {
     grid-template-columns: 1fr;
     gap: 0.9rem;
   }
-
 }
 
-/* -----------------------------------------------------------------------------
- * 6-1. Members — generation tabs and a left-aligned directory.
- * -------------------------------------------------------------------------- */
 .members-title-row { position: relative; display: flex; align-items: center; gap: 0.9rem; }
 .post-header:has(.members-title-row) { padding-bottom: 0.75rem; }
 .members-title-row .post-title { margin: 0; flex-shrink: 0; }
@@ -1072,6 +758,7 @@ article h3.awards-brief-title {
 .member-role { color: var(--muted-foreground); font-size: 0.82rem; font-weight: 400; line-height: 1.5; }
 .member-dept { color: var(--muted-foreground); font-size: 0.88rem; line-height: 1.5; word-break: keep-all; }
 .member-note { margin-top: 0.25rem !important; color: var(--muted-foreground); font-size: 0.82rem; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.member-portfolio { display: inline-block; margin-top: .4rem; font-size: .8rem; }
 .member.is-selected .member-name span { background: color-mix(in srgb, var(--primary) 22%, transparent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 @media (min-width: 576px) and (max-width: 991px) {
   .members-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1087,7 +774,6 @@ article h3.awards-brief-title {
   .members-grid { grid-template-columns: 1fr; }
 }
 
-/* IBApply — open recruitment information, compact schedule and expandable FAQ. */
 .apply-page { line-height: 1.7; }
 .apply-intro {
   display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
@@ -1099,6 +785,18 @@ article h3.awards-brief-title {
 .apply-page .apply-generation-heading h2 { margin: 0; font-size: 2rem; }
 .apply-community { margin: 0; color: var(--muted-foreground); font-size: 0.85rem; line-height: 1.8; word-break: keep-all; }
 .apply-community strong { color: var(--foreground); font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.apply-stats { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+.apply-visits { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0; color: var(--muted-foreground); font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.01em; }
+.apply-visits[hidden] { display: none; }
+.apply-visits strong { margin-left: 0.25rem; color: var(--foreground); font-weight: 500; font-variant-numeric: tabular-nums; }
+.apply-visits-online { display: inline-flex; align-items: center; gap: 0.4rem; }
+.apply-visits-sep { width: 1px; height: 0.65rem; background: var(--border); }
+.apply-visits-dot { width: 6px; height: 6px; border-radius: 50%; background: #3fb67a; animation: apply-visits-pulse 2.4s ease-out infinite; }
+@keyframes apply-visits-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, #3fb67a 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 6px transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .apply-visits-dot { animation: none; } }
 .apply-status { display: inline-flex; align-items: center; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 400; line-height: 1.7; white-space: nowrap; }
 .apply-status-upcoming { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
 .apply-status-closed { color: var(--muted-foreground); background: var(--muted); }
@@ -1154,101 +852,11 @@ article h3.awards-brief-title {
 .contact-officer a { white-space: nowrap; }
 @media (max-width: 575.98px) {
   .apply-intro { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .apply-stats { align-items: flex-start; }
   .apply-section { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 0; }
   .apply-step-heading { justify-content: flex-start; }
 }
 
-
-/* Home */
-body:has(.iba-home) .post-header { display: none; }
-.iba-home { --home-hero-bg: #090909; --home-hero-text: #f4f4f4; }
-.home-hero {
-  position: relative;
-  min-height: 560px;
-  padding: 55px 24px 36px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: var(--home-hero-bg);
-  color: var(--home-hero-text);
-  border-radius: 8px;
-}
-.home-eyebrow { margin: 0 0 1rem; font-size: .72rem; font-weight: 700; letter-spacing: .16em; color: var(--muted-foreground); }
-.home-hero .home-eyebrow { color: #a6afbd; }
-.home-hero-logo { display: block; width: min(460px, 90%); height: auto; }
-.home-hero-line { margin: 12px 0 25px; font-size: 1.12rem; line-height: 1.7; }
-.home-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.home-hero-actions a { padding: 10px 18px; border: 1px solid #555; border-radius: 4px; color: var(--home-hero-text); font-size: .85rem; }
-.home-hero-actions a:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
-.home-hero-actions span { margin-left: 16px; }
-.home-scroll { margin-top: 45px; color: #a6afbd; font-size: .72rem; letter-spacing: .1em; }
-.home-scroll span { margin-left: 12px; }
-.home-section { padding: 72px 0; border-bottom: 1px solid var(--border); }
-.home-section[id] { scroll-margin-top: 6rem; }
-.iba-home .home-section h2 { margin: 0 0 24px; font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; }
-.home-about { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-.home-wordmark { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; line-height: 1.15; letter-spacing: -.04em; }
-.home-wordmark span { color: var(--primary); }
-.home-about p:not(.home-eyebrow) { line-height: 1.9; }
-.home-text-link { display: inline-block; font-size: .85rem; font-weight: 500; }
-.home-text-link span { margin-left: 12px; }
-.home-goal { text-align: center; }
-.home-goal-image { display: block; width: 100%; height: auto; margin: 28px auto 35px; }
-.home-goal-description { margin: 0; line-height: 1.9; }
-@media (max-width: 575.98px) {
-  .iba-home .home-goal-description br.home-goal-break { display: initial; }
-}
-.home-section-description { margin: 0 0 30px; color: var(--muted-foreground); line-height: 1.8; }
-.home-roadmap-list { list-style: none; margin: 36px 0 0; padding: 0; }
-.home-roadmap-list li { display: grid; grid-template-columns: .8fr 1.6fr; gap: 40px; padding: 28px 0; }
-.home-roadmap-heading h3 { margin: 0; font-size: 1.6rem; }
-.home-roadmap-heading .home-eyebrow { font-size: .65rem; }
-.home-roadmap-body { border-left: 2px solid var(--primary); padding-left: 25px; }
-.home-roadmap-body p { margin: 0; line-height: 1.9; }
-.home-roadmap-body a { margin-top: 14px; }
-.home-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.iba-home .home-news-title { color: var(--primary); }
-.home-updates .news { margin-top: 0; }
-.home-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; border-bottom: 0; }
-.home-contact p:not(.home-eyebrow) { color: var(--muted-foreground); }
-.home-contact-links { display: flex; flex-direction: column; justify-content: center; gap: 15px; }
-.home-contact-links a { overflow-wrap: anywhere; }
-@media (max-width: 575.98px) {
-  .home-hero { min-height: 450px; padding: 35px 16px; }
-  .home-hero-line { font-size: .95rem; }
-  .home-section { padding: 48px 0; }
-  .home-about, .home-contact { grid-template-columns: 1fr; gap: 28px; }
-  .home-roadmap-list li { grid-template-columns: 1fr; gap: 18px; padding: 24px 0; }
-  .home-roadmap-body { padding-left: 18px; }
-  .home-goal-description br, .home-section-description br { display: none; }
-}
-
-/* Home sections follow the shared theme; the animated hero keeps its dark artwork. */
-.iba-home .home-about,
-.iba-home .home-goal,
-.iba-home .home-roadmap {
-  background: var(--background);
-  color: var(--foreground);
-  padding-left: 32px;
-  padding-right: 32px;
-  border-bottom-color: var(--border);
-}
-.iba-home .home-about { margin-top: 32px; border-radius: 8px 8px 0 0; }
-.iba-home .home-roadmap { border-radius: 0 0 8px 8px; }
-.iba-home .home-about .home-eyebrow,
-.iba-home .home-goal .home-eyebrow,
-.iba-home .home-roadmap .home-eyebrow,
-.iba-home .home-roadmap .home-section-description { color: var(--muted-foreground); }
-.home-wordmark { display: block; width: 100%; height: auto; }
-.home-roadmap-image { display: block; width: 100%; max-width: 300px; height: auto; }
-@media (max-width: 575.98px) {
-  .iba-home .home-about, .iba-home .home-goal, .iba-home .home-roadmap { padding-left: 18px; padding-right: 18px; }
-  .home-roadmap-image { max-width: 240px; }
-}
-
-/* Home fills the viewport; content keeps a comfortable reading width. */
 body:has(.iba-home) {
   background: var(--background);
   --global-bg-color: var(--background);
@@ -1261,12 +869,23 @@ html[data-theme="dark"] body:has(.iba-home) {
   --border: #292929;
   --muted: #202020;
 }
+body.fixed-top-nav:has(.iba-home) { padding-top: 0 !important; }
+body:has(.iba-home) > header { position: sticky; top: 0; z-index: 1030; }
+body:has(.iba-home) #navbar { position: sticky; top: 0; }
 body:has(.iba-home) .container[role="main"] {
   max-width: none;
   width: 100%;
   padding-left: 0;
   padding-right: 0;
 }
+body:has(.iba-home) .container[role="main"],
+body:has(.iba-home) .post,
+body:has(.iba-home) .post > article,
+body:has(.iba-home) .post > article > .clearfix {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+body:has(.iba-home) .post-header { display: none; }
 body:has(.iba-home) .navbar {
   background: var(--background);
   opacity: 1;
@@ -1285,77 +904,27 @@ body:has(.iba-home) footer.fixed-bottom a { color: var(--muted-foreground); }
   color: var(--foreground);
   background: var(--background);
 }
-/* Invert the monochrome lettering and blend the opaque graphic backgrounds. */
-html:not([data-theme="dark"]) .iba-home .home-wordmark,
-html:not([data-theme="dark"]) .iba-home .home-goal-image,
-html:not([data-theme="dark"]) .iba-home .home-roadmap-image {
-  filter: invert(1);
-  mix-blend-mode: multiply;
-}
-.iba-home .home-hero {
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: calc(100svh - 100px);
-  border-radius: 0;
+  padding: 55px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #030b16;
+  color: #f4f4f4;
 }
-.iba-home .home-section {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 100px 40px;
-  border: 0;
-  border-radius: 0;
-}
-.iba-home .home-about { gap: 80px; }
-.iba-home .home-goal-image { max-width: 960px; }
-.iba-home .home-roadmap-list li { padding: 38px 0; }
-.iba-home .home-roadmap-image { max-width: 340px; }
-.iba-home .home-contact { padding-bottom: 80px; }
-.home-reveal {
-  opacity: 1;
-  transform: none;
-}
-.home-motion .home-reveal {
-  opacity: 0;
-  transform: translateY(44px);
-  transition: opacity 1s ease, transform 1s cubic-bezier(.2,.65,.25,1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.home-motion .home-reveal.is-visible { opacity: 1; transform: none; }
-@media (max-width: 575.98px) {
-  .iba-home .home-section { padding: 64px 22px; }
-  .iba-home .home-about { gap: 30px; }
-  .iba-home .home-hero { min-height: calc(100svh - 90px); }
-  .iba-home .home-roadmap-list li { padding: 26px 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-motion .home-reveal { opacity: 1; transform: none; transition: none; }
-}
-
-
-.iba-home .home-hero-logo {
-  width: clamp(240px, 21vw, 360px);
-  height: auto;
-}
-.iba-home .home-section { max-width: 1200px; }
-.iba-home .home-goal-image { width: 82%; max-width: 760px; }
-.iba-home .home-wordmark { max-width: 490px; }
-.iba-home .home-roadmap-image { max-width: 280px; }
-.iba-home .home-section h2 { font-size: 2rem; font-weight: 700; }
-@media (max-width: 575.98px) {
-  .iba-home .home-hero-logo { width: 72%; max-width: 300px; }
-  .iba-home .home-goal-image { width: 100%; }
-  .iba-home .home-roadmap-image { max-width: 220px; }
-}
-
-
-
-.iba-home .home-hero { overflow: hidden; isolation: isolate; background: #030b16; }
 .home-hero-background {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 1;
   z-index: -2;
 }
 .iba-home .home-hero::after {
@@ -1365,37 +934,51 @@ html:not([data-theme="dark"]) .iba-home .home-roadmap-image {
   background: linear-gradient(180deg, rgb(2 8 18 / 15%), rgb(2 8 18 / 30%) 70%, var(--background));
   z-index: -1;
 }
-.iba-home .home-hero-logo { filter: url(#iba-logo-transparent); }
-@media (prefers-reduced-motion: reduce) {
-  .home-hero-background { display: none; }
+.iba-home .home-hero-logo {
+  display: block;
+  width: clamp(240px, 21vw, 360px);
+  height: auto;
+  filter: url(#iba-logo-transparent);
 }
 
-.member-portfolio { display: inline-block; margin-top: .4rem; font-size: .8rem; }
+.home-eyebrow { margin: 0 0 1rem; font-size: .72rem; font-weight: 700; letter-spacing: .16em; color: var(--muted-foreground); }
+.iba-home .home-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 40px;
+}
+.home-section[id] { scroll-margin-top: 6rem; }
+.iba-home .home-section h2 { margin: 0 0 24px; font-size: 2rem; font-weight: 700; }
 
-/* Start the hero immediately below the fixed navigation. */
-body:has(.iba-home) .container[role="main"] { margin-top: 0 !important; }
-
-/* Let the home navigation occupy its own height instead of reserving space twice. */
-body.fixed-top-nav:has(.iba-home) { padding-top: 0 !important; }
-body:has(.iba-home) #navbar { position: sticky; top: 0; }
-body:has(.iba-home) .container[role="main"],
-body:has(.iba-home) .post,
-body:has(.iba-home) .post > article,
-body:has(.iba-home) .post > article > .clearfix {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+html:not([data-theme="dark"]) .iba-home .home-wordmark,
+html:not([data-theme="dark"]) .iba-home .home-goal-image,
+html:not([data-theme="dark"]) .iba-home .home-roadmap-image {
+  filter: invert(1);
+  mix-blend-mode: multiply;
 }
 
+.iba-home .home-about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.iba-home .home-wordmark { display: block; width: 100%; max-width: 490px; height: auto; }
+.home-about p:not(.home-eyebrow) { line-height: 1.9; }
 
-/* NEWS 링크로 이동한 수상 항목이 상단 메뉴에 가려지지 않도록 */
-.award[id] {
-  scroll-margin-top: 7rem;
-}
+.home-goal { text-align: center; }
+.iba-home .home-goal-image { display: block; width: 82%; max-width: 760px; height: auto; margin: 28px auto 35px; }
+.home-goal-description { margin: 0; line-height: 1.9; }
 
-/* 메인 수상 소식: 날짜 옆 제목과 참가자를 두 줄로 배치 */
+.home-roadmap-list { list-style: none; margin: 36px 0 0; padding: 0; }
+.iba-home .home-roadmap-list li { display: grid; grid-template-columns: .8fr 1.6fr; gap: 40px; padding: 38px 0; }
+.home-roadmap-heading h3 { margin: 0; font-size: 1.6rem; }
+.home-roadmap-heading .home-eyebrow { font-size: .65rem; }
+.iba-home .home-roadmap-image { display: block; width: 100%; max-width: 280px; height: auto; }
+.home-roadmap-body { border-left: 2px solid var(--primary); padding-left: 25px; }
+.home-roadmap-body p { margin: 0; line-height: 1.9; }
+
+.home-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .iba-home .home-updates h2.home-news-title {
   color: var(--news-heading);
   margin-bottom: 1.5rem;
+  letter-spacing: 0.01em;
 }
 .home-award-news {
   list-style: none;
@@ -1437,15 +1020,53 @@ body:has(.iba-home) .post > article > .clearfix {
   content: "·";
   margin: 0 0.4rem;
 }
-@media (max-width: 575.98px) {
-  .home-award-news-item {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-  .home-award-news-item time { font-size: 0.85rem; }
+
+.home-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.iba-home .home-contact { padding-bottom: 80px; }
+.home-contact p:not(.home-eyebrow) { color: var(--muted-foreground); }
+.home-contact-links { display: flex; flex-direction: column; justify-content: center; gap: 15px; }
+.home-contact-links a { overflow-wrap: anywhere; }
+
+.home-reveal {
+  opacity: 1;
+  transform: none;
+}
+.home-motion .home-reveal {
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(.2,.65,.25,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.home-motion .home-reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .home-motion .home-reveal { opacity: 1; transform: none; transition: none; }
+  .home-hero-background { display: none; }
 }
 
-/* IBAlbum — natural-ratio photos, shortest-column Masonry, hover captions. */
+@media (max-width: 575.98px) {
+  .home-hero { min-height: calc(100svh - 90px); padding: 35px 16px; }
+  .iba-home .home-hero-logo { width: 72%; max-width: 300px; }
+  .iba-home .home-section { padding: 48px 22px; }
+  .iba-home .home-about { grid-template-columns: 1fr; gap: 30px; }
+  .iba-home .home-about p, .home-goal-description, .home-roadmap-body p { line-height: 1.85; text-wrap: pretty; }
+  .home-goal-description { max-width: 32rem; margin-inline: auto; }
+  .iba-home .home-goal-image { width: 100%; }
+  .iba-home .home-roadmap-list li { grid-template-columns: 1fr; gap: 18px; padding: 26px 0; }
+  .iba-home .home-roadmap-image { max-width: 220px; }
+  .home-roadmap-body { padding-left: 1rem; }
+  .home-curriculum details > ul { padding-left: 1.2rem; line-height: 1.8; }
+  .home-curriculum details > ul > li + li { margin-top: 0.4rem; }
+  .home-award-news { gap: 1.4rem; }
+  .home-award-news-item { grid-template-columns: 1fr; gap: 0.25rem; }
+  .home-award-news-item time { font-size: 0.875rem; }
+  .home-award-news-body .news-title { font-size: 1rem; line-height: 1.75; }
+  .home-award-news-members { font-size: 0.875rem; line-height: 1.75; }
+  .home-contact { grid-template-columns: 1fr; gap: 28px; }
+  .home-contact-links { gap: 0.6rem; }
+  .home-contact-links a { padding: 0.4rem 0; }
+  body:has(.iba-home) footer.fixed-bottom { margin-top: 0; }
+}
+
 .album-gallery { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .album-photo { position: relative; display: block; break-inside: avoid; margin-bottom: 14px; overflow: hidden; border-radius: 3px; background: var(--muted); }
 .album-photo img { display: block; width: 100%; height: auto; }
@@ -1477,7 +1098,6 @@ body:has(.iba-home) .post > article > .clearfix {
 @media (hover: none) { .album-caption { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .album-caption { transition: none; } }
 
-/* Mobile view below 576px; resizing wider restores desktop typography and controls. */
 @media (max-width: 575.98px) {
   html { font-size: 16px; }
   .navbar .navbar-menu-list .nav-link { min-height: 44px; padding-top: 0.65rem; padding-bottom: 0.65rem; }
@@ -1499,8 +1119,6 @@ body:has(.iba-home) .post > article > .clearfix {
   .member-portfolio { font-size: 0.875rem; padding: 0.4rem 0; }
 
   .award-orbit-stage { height: clamp(300px, 52svh, 400px); }
-  /* A gesture on the sphere rotates it; scroll the page from outside the canvas. */
-  .award-orbit-canvas { touch-action: none; }
   article .award-title { font-size: 1rem; line-height: 1.65; }
   .award-members, .award-organizer { font-size: 0.875rem; line-height: 1.75; }
   .award-members span { display: inline-block; }
@@ -1517,26 +1135,6 @@ body:has(.iba-home) .post > article > .clearfix {
 
   footer.fixed-bottom { position: static; margin-top: 2rem; line-height: 1.6; }
   footer.fixed-bottom .container { padding-top: 0.75rem; padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
-  body:has(.iba-home) footer.fixed-bottom { margin-top: 0; }
-}
-@media (max-width: 575.98px) {
-  .navbar .navbar-menu-list .nav-link { min-height: 44px; padding-top: 0.65rem; padding-bottom: 0.65rem; }
-  .iba-home .home-section { padding-top: 48px; padding-bottom: 48px; }
-  .iba-home .home-about p, .home-goal-description, .home-roadmap-body p { line-height: 1.85; text-wrap: pretty; }
-  .home-goal-description { max-width: 32rem; margin-inline: auto; }
-  .home-roadmap-body { padding-left: 1rem; }
-  .home-award-news-body .news-title { font-size: 1rem; line-height: 1.75; }
-  .home-award-news-members { font-size: 0.875rem; line-height: 1.75; }
-  .home-award-news-item time { font-size: 0.875rem; }
-  .home-award-news { gap: 1.4rem; }
-  .home-curriculum details > ul { padding-left: 1.2rem; line-height: 1.8; }
-  .home-curriculum details > ul > li + li { margin-top: 0.4rem; }
-  .home-contact-links { gap: 0.6rem; }
-  .home-contact-links a { padding: 0.4rem 0; }
-  .home-news th, .home-news td { display: block; width: 100%; }
-  .home-news th { padding-bottom: 0; font-size: 0.875rem; }
-  .home-news td { padding-top: 0.25rem; line-height: 1.75; }
-  .home-news tr + tr td { border-top: 0; }
 }
 @media (max-width: 575.98px) {
   .album-caption { padding: 0.75rem 0.9rem; gap: 0.2rem; opacity: 1; transform: none; }

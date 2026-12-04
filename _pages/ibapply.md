@@ -19,7 +19,17 @@ images:
         <span class="apply-status apply-status-upcoming">{{ r.upcoming.status | escape }}</span>
       </div>
     </div>
-    <p class="apply-community">지금까지 <strong>{{ site.data.members | size }}명</strong>이 IBA와 함께했습니다.</p>
+    <div class="apply-stats">
+      <p class="apply-community">지금까지 <strong>{{ site.data.members | size }}명</strong>이 IBA와 함께했습니다.</p>
+      <p class="apply-visits" data-visit-counter hidden>
+        <span class="sr-only">방문자 수</span>
+        <span class="apply-visits-online"><span class="apply-visits-dot" aria-hidden="true"></span>Online <strong data-visits="online">0</strong></span>
+        <span class="apply-visits-sep" aria-hidden="true"></span>
+        <span>Today <strong data-visits="today">0</strong></span>
+        <span class="apply-visits-sep" aria-hidden="true"></span>
+        <span>Total <strong data-visits="total">0</strong></span>
+      </p>
+    </div>
   </section>
 
   <details class="apply-archive" id="recruit-{{ r.generation | remove: '기' }}">
@@ -81,10 +91,7 @@ images:
     <div class="apply-contact-links">
       <a href="mailto:{{ c.email }}">{{ c.email }} <span aria-hidden="true">↗</span></a>
       <a href="https://www.instagram.com/{{ c.instagram }}/" target="_blank" rel="noopener">Instagram @{{ c.instagram }} <span aria-hidden="true">↗</span></a>
-      {% for officer in c.officers %}{% if officer.contact != blank %}
-        {% if officer.contact contains '@' %}{% assign contact_prefix = 'mailto:' %}{% else %}{% assign contact_prefix = 'tel:' %}{% endif %}
-        <p class="contact-officer"><span class="contact-officer-label">{{ officer.role | escape }}{% if officer.name %} ({{ officer.name | escape }}, {{ officer.generation }}기){% endif %}:</span><a href="{{ officer.contact | remove: ' ' | prepend: contact_prefix | escape }}">{{ officer.contact | escape }}</a></p>
-      {% endif %}{% endfor %}
+      {% include contact_officers.liquid %}
     </div>
   </section>
 </div>

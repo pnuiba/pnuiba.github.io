@@ -1,11 +1,9 @@
-/* IBAlbum: preserve photo proportions and place each photo in the shortest column. */
 (function () {
   'use strict';
   const gallery = document.querySelector('.album-gallery');
   if (!gallery) return;
   const photos = Array.from(gallery.querySelectorAll('.album-photo'));
   if (!photos.length) return;
-  // Keep newest activities at the top; undated club gatherings follow them.
   photos.sort((a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || ''));
   const gap = 14;
   let lastWidth = 0;
@@ -43,7 +41,6 @@
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(gallery);
   window.addEventListener('resize', schedule);
 
-  // Keep links from Home NEWS working after removing the year sections.
   function openLinkedPhoto() {
     let hash;
     try { hash = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
