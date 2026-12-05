@@ -116,6 +116,21 @@ announcements:
 <script>
 (() => {
   document.querySelector('.container[role="main"]')?.classList.remove('mt-5');
+  const heroVideo = document.querySelector('.home-hero-background');
+  if (heroVideo && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const useAnimatedImage = () => {
+      if (!heroVideo.isConnected || !heroVideo.paused) return;
+      const image = new Image();
+      image.className = heroVideo.className;
+      image.alt = '';
+      image.setAttribute('aria-hidden', 'true');
+      image.src = "{{ '/assets/img/home/network-background.webp' | relative_url }}";
+      image.onload = () => heroVideo.replaceWith(image);
+    };
+    heroVideo.muted = true;
+    heroVideo.play()?.catch(useAnimatedImage);
+    setTimeout(() => { if (heroVideo.readyState >= 2) useAnimatedImage(); }, 3000);
+  }
   function initHomeMotion() {
     const home = document.querySelector('.iba-home');
     if (!home || home.classList.contains('home-motion') || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

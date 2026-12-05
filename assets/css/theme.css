@@ -926,7 +926,11 @@ body:has(.iba-home) footer.fixed-bottom a { color: var(--muted-foreground); }
   height: 100%;
   object-fit: cover;
   z-index: -2;
+  pointer-events: none;
 }
+.home-hero-background::-webkit-media-controls { display: none !important; }
+.home-hero-background::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.home-hero-background::-webkit-media-controls-overlay-play-button { display: none !important; }
 .iba-home .home-hero::after {
   content: "";
   position: absolute;
